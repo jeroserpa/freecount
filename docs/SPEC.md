@@ -210,6 +210,7 @@ started using the app don't count as €0 in averages.
 - **Offline**: can add/edit entries without network; syncs automatically when back online.
 - **Real-time**: an entry added by one user appears on the other's phone within seconds.
 - **Installable** on iOS and Android home screens; feels like a native app (no browser chrome).
+  On Android, long-pressing the app icon offers shortcuts: Add expense, Balance, Ledger.
 - **Fast**: quick-add usable within ~1s of opening the app.
 - **Data ownership**: full CSV export; the database is ours (Postgres).
 - **Cost**: free hosting tiers.

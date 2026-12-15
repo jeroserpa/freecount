@@ -1,7 +1,7 @@
 // Browser smoke test against the production build with a mocked backend.
 // Usage: npm run e2e   (builds, serves dist/ with `vite preview`, runs this script)
 import { spawn } from 'node:child_process'
-import { mkdirSync, readFileSync } from 'node:fs'
+import { existsSync, mkdirSync, readFileSync } from 'node:fs'
 import { chromium } from 'playwright'
 import { installMockBackend } from './mock-backend.mjs'
 
@@ -94,7 +94,10 @@ async function waitForText(page, re) {
 const server = spawn('npx', ['vite', 'preview', '--port', String(PORT), '--strictPort'], { stdio: 'ignore' })
 await new Promise((r) => setTimeout(r, 1500))
 
-const browser = await chromium.launch()
+// Use the preinstalled Chromium when Playwright's own pinned build isn't there (cloud containers).
+const browser = await chromium.launch(
+  existsSync('/opt/pw-browsers/chromium') ? { executablePath: '/opt/pw-browsers/chromium' } : {},
+)
 const context = await browser.newContext({ viewport: { width: 390, height: 844 }, deviceScaleFactor: 2 })
 await installMockBackend(context, db, {
   userId: ME,
@@ -344,6 +347,17 @@ try {
   await waitForText(page, /Balance/)
   await page.waitForTimeout(500)
   check('balance includes the adjustment', toCents(await balanceText(page)), beforeYear + adj.adjustment_cents)
+
+  // App-icon shortcuts (Android long-press): declared in the manifest and each opens its screen on a cold start
+  const manifest = await (await page.request.get(BASE + '/manifest.webmanifest')).json()
+  check('manifest shortcuts', JSON.stringify(manifest.shortcuts.map((s) => s.url)), JSON.stringify(['/add', '/balance', '/ledger']))
+  for (const s of manifest.shortcuts) {
+    const icon = await page.request.get(BASE + '/' + s.icons[0].src)
+    check(`shortcut icon ${s.icons[0].src}`, icon.ok(), true)
+  }
+  await page.goto(BASE + '/add')
+  await waitForText(page, /New expense/)
+  check('shortcut /add opens the form', await page.getByLabel('Amount').count(), 1)
 
   // Dark mode home
   await page.emulateMedia({ colorScheme: 'dark' })
