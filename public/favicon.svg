@@ -1,8 +1,6 @@
 <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512">
   <rect width="512" height="512" rx="112" fill="#5d6b3a"/>
-  <g fill="none" stroke="#fff" stroke-width="36" stroke-linecap="round" stroke-linejoin="round">
-    <circle cx="196" cy="256" r="104"/>
-    <circle cx="316" cy="256" r="104"/>
-  </g>
-  <text x="256" y="292" font-family="Arial, Helvetica, sans-serif" font-weight="700" font-size="112" fill="#fff" text-anchor="middle">€</text>
+  <circle cx="200" cy="256" r="88" fill="#f5f6ef"/>
+  <circle cx="312" cy="256" r="88" fill="#e7d9b8" fill-opacity="0.92"/>
+  <path d="M256 186 A88 88 0 0 1 256 326 A88 88 0 0 1 256 186 Z" fill="#8f9d63"/>
 </svg>
