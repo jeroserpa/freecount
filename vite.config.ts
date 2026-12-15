@@ -26,6 +26,27 @@ export default defineConfig({
           { src: 'pwa-512.png', sizes: '512x512', type: 'image/png' },
           { src: 'pwa-512.png', sizes: '512x512', type: 'image/png', purpose: 'maskable' },
         ],
+        // Long-press the app icon (Android) to jump straight to these screens.
+        shortcuts: [
+          {
+            name: 'Add expense',
+            short_name: 'Add',
+            url: '/add',
+            icons: [{ src: 'shortcut-add.png', sizes: '192x192', type: 'image/png' }],
+          },
+          {
+            name: 'Balance',
+            short_name: 'Balance',
+            url: '/balance',
+            icons: [{ src: 'shortcut-balance.png', sizes: '192x192', type: 'image/png' }],
+          },
+          {
+            name: 'Ledger',
+            short_name: 'Ledger',
+            url: '/ledger',
+            icons: [{ src: 'shortcut-ledger.png', sizes: '192x192', type: 'image/png' }],
+          },
+        ],
       },
       workbox: {
         navigateFallback: '/index.html',
